@@ -3,211 +3,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crescent Cafe — Sand Springs, OK</title>
+<title>Crescent Cafe — Sand Springs &amp; Skiatook, OK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rye&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,600;0,700;1,600&family=Pinyon+Script&family=DM+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --dusk-indigo:#2E2A4A;
-    --dusk-rust:#B94E2E;
-    --neon-yolk:#F3B72E;
-    --plate-cream:#F6EFDF;
-    --counter-sage:#7E8B6E;
-    --coffee-ink:#3A2A22;
+    --red:#A32A1C;
+    --red-dark:#7E1F14;
+    --terracotta:#C4583D;
+    --cream:#F5EFE3;
+    --cream-2:#EDE4D3;
     --paper:#FFFDF6;
+    --ink:#1F1511;
+    --brown:#5A4436;
+    --muted:#8A7862;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     margin:0;
-    font-family:'Libre Franklin',sans-serif;
-    color:var(--coffee-ink);
-    background:var(--plate-cream);
+    font-family:'DM Sans',sans-serif;
+    color:var(--ink);
+    background:var(--cream);
     -webkit-font-smoothing:antialiased;
   }
-  .wordmark{
-    font-family:'Rye',serif;
-    line-height:1;
-  }
-  .mono{
-    font-family:'Courier Prime',monospace;
-  }
   a{color:inherit;}
+  .serif{font-family:'Zilla Slab',serif;}
+  .script{font-family:'Pinyon Script',cursive;font-weight:400;}
+  .mono{font-family:'Courier Prime',monospace;}
 
-  /* ---------- top bar ---------- */
-  .topbar{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:14px 24px;
-    background:var(--coffee-ink);
-    color:var(--plate-cream);
-    font-size:14px;
-    letter-spacing:.04em;
+  /* ---------- framed page (terracotta border like the reference) ---------- */
+  .frame{
+    background:var(--terracotta);
+    padding:18px;
   }
-  .topbar .wordmark{font-size:20px;color:var(--neon-yolk);}
-  .topbar-links{display:flex;align-items:center;gap:20px;}
-  .topbar-links .nav-item{font-weight:500;cursor:default;}
-  .topbar-links a.call-link{text-decoration:none;font-weight:500;}
-  .topbar-links a.call-link:hover{color:var(--neon-yolk);}
-
-  /* ---------- hamburger menu (mobile) ---------- */
-  .menu-btn{
-    display:none;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:5px;
-    width:38px;height:38px;
-    border-radius:6px;
-    border:1px solid rgba(246,239,223,.3);
-    background:transparent;
-    cursor:pointer;
-    padding:0;
-  }
-  .menu-btn:hover{border-color:var(--neon-yolk);}
-  .menu-btn:hover span{background:var(--neon-yolk);}
-  .menu-btn span{
-    display:block;
-    width:18px;height:2px;
-    background:var(--plate-cream);
-    border-radius:1px;
-  }
-  .menu-panel{
-    display:none;
-    position:absolute;
-    top:100%;right:24px;
-    margin-top:8px;
-    background:var(--coffee-ink);
-    border:1px solid rgba(246,239,223,.15);
-    border-radius:8px;
-    box-shadow:0 16px 32px rgba(0,0,0,.4);
+  .frame-inner{
+    background:var(--cream);
     overflow:hidden;
-    min-width:200px;
-    z-index:50;
   }
-  .menu-panel.open{display:block;}
-  .menu-panel .nav-item{
-    display:block;
-    padding:14px 20px;
-    color:var(--plate-cream);
-    font-size:14px;
+
+  /* ---------- nav ---------- */
+  .nav{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    align-items:center;
+    padding:22px 32px;
+    background:var(--cream);
+    font-size:13px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
     font-weight:500;
-    border-bottom:1px solid rgba(246,239,223,.08);
-    cursor:default;
   }
-  .menu-panel .nav-item:last-child{border-bottom:none;}
+  .nav-left,.nav-right{display:flex;align-items:center;gap:28px;}
+  .nav-right{justify-content:flex-end;}
+  .nav a.link{text-decoration:none;}
+  .nav a.link:hover{color:var(--red);}
+  .logo{
+    font-family:'Zilla Slab',serif;
+    font-weight:700;
+    font-size:28px;
+    letter-spacing:.04em;
+    color:var(--red);
+    text-decoration:none;
+    text-transform:uppercase;
+  }
+  .nav-btn{
+    background:var(--red);
+    color:var(--cream);
+    padding:13px 24px;
+    text-decoration:none;
+    font-weight:700;
+    letter-spacing:.1em;
+    border-radius:2px;
+  }
+  .nav-btn:hover{background:var(--red-dark);}
 
   /* ---------- hero ---------- */
   .hero{
     position:relative;
-    overflow:hidden;
-    background:linear-gradient(180deg,#211d3a 0%,var(--dusk-indigo) 38%,var(--dusk-rust) 100%);
-    color:var(--plate-cream);
-    padding:96px 24px 140px;
     text-align:center;
+    padding:56px 24px 72px;
+    background:
+      radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.6),rgba(255,255,255,0) 60%),
+      var(--cream);
   }
   .hero-eyebrow{
     font-family:'Courier Prime',monospace;
-    letter-spacing:.3em;
     text-transform:uppercase;
+    letter-spacing:.28em;
     font-size:12px;
-    color:var(--neon-yolk);
-    opacity:.9;
-    margin:0 0 18px;
+    color:var(--red);
+    margin:0 0 26px;
   }
-  .hero h1.wordmark{
-    font-size:clamp(48px,9vw,96px);
+  .hero h1{
+    font-family:'Zilla Slab',serif;
+    font-weight:700;
+    font-size:clamp(40px,7.2vw,88px);
+    line-height:1.02;
+    letter-spacing:-.01em;
     margin:0;
-    color:var(--neon-yolk);
-    text-shadow:0 0 18px rgba(243,183,46,.55), 0 0 46px rgba(243,183,46,.25);
+    color:var(--ink);
   }
-  .hero-tagline{
-    font-style:italic;
-    font-size:clamp(16px,2.4vw,22px);
-    margin:14px auto 34px;
-    max-width:32ch;
-    color:#F1E7D0;
+  .hero-script{
+    font-family:'Pinyon Script',cursive;
+    font-size:clamp(28px,4vw,44px);
+    color:var(--red);
+    margin:22px 0 30px;
   }
-  .open-badge{
-    display:inline-flex;
-    align-items:center;
-    gap:10px;
-    padding:10px 22px;
-    border-radius:999px;
-    border:1px solid rgba(243,183,46,.6);
-    font-family:'Courier Prime',monospace;
-    letter-spacing:.18em;
-    text-transform:uppercase;
-    font-size:13px;
-    color:var(--neon-yolk);
-    animation:signPulse 3.2s ease-in-out infinite;
-    margin-bottom:38px;
-  }
-  .open-badge .dot{
-    width:8px;height:8px;border-radius:50%;
-    background:var(--neon-yolk);
-    box-shadow:0 0 8px 2px rgba(243,183,46,.8);
-  }
-  @keyframes signPulse{
-    0%,100%{opacity:1;}
-    50%{opacity:.55;}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .open-badge{animation:none;}
-  }
-
-  .hero-info{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px 28px;
-    justify-content:center;
-    font-family:'Courier Prime',monospace;
-    font-size:13px;
-    color:#E9DFC7;
-    margin-bottom:36px;
+  .hero-sub{
+    max-width:46ch;
+    margin:0 auto 32px;
+    font-size:17px;
+    line-height:1.7;
+    color:var(--brown);
   }
   .hero-cta{
     display:flex;
+    flex-wrap:wrap;
     gap:14px;
     justify-content:center;
-    flex-wrap:wrap;
+    margin-bottom:26px;
   }
   .btn{
     display:inline-block;
-    padding:14px 28px;
-    border-radius:6px;
-    font-weight:600;
+    padding:15px 30px;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
     text-decoration:none;
-    font-size:15px;
-    letter-spacing:.02em;
-    border:2px solid transparent;
+    border-radius:2px;
+    border:2px solid var(--red);
     transition:transform .15s ease;
   }
   .btn:hover{transform:translateY(-2px);}
-  .btn-primary{
-    background:var(--neon-yolk);
-    color:#3A2600;
+  .btn-solid{background:var(--red);color:var(--cream);}
+  .btn-ghost{background:transparent;color:var(--red);}
+  .hero-meta{
+    font-family:'Courier Prime',monospace;
+    font-size:13px;
+    color:var(--brown);
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 26px;
+    justify-content:center;
   }
-  .btn-outline{
-    border-color:rgba(246,239,223,.55);
-    color:var(--plate-cream);
-  }
+  .hero-meta .open{color:var(--red);font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
 
-  .roofline{
-    position:absolute;
-    left:0;right:0;bottom:0;
-    height:64px;
-    background:var(--coffee-ink);
-    clip-path:polygon(0 100%,0 40%,4% 40%,7% 15%,10% 40%,14% 40%,17% 55%,21% 40%,25% 40%,28% 20%,31% 40%,35% 40%,38% 50%,42% 40%,46% 40%,49% 10%,52% 40%,56% 40%,59% 55%,63% 40%,67% 40%,70% 25%,73% 40%,77% 40%,80% 50%,84% 40%,88% 40%,91% 15%,94% 40%,97% 40%,100% 55%,100% 100%);
+  /* ---------- marquee band ---------- */
+  .marquee{
+    background:var(--red);
+    color:var(--cream);
+    overflow:hidden;
+    white-space:nowrap;
+    padding:18px 0;
+    border-top:1px solid rgba(255,255,255,.15);
+  }
+  .marquee-track{
+    display:inline-flex;
+    animation:scroll 32s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Zilla Slab',serif;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    font-size:18px;
+    padding:0 18px;
+  }
+  .marquee-track .dot{padding:0;opacity:.7;}
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-track{animation:none;}
   }
 
   /* ---------- story ---------- */
   .story{
-    max-width:760px;
+    max-width:780px;
     margin:0 auto;
-    padding:88px 24px 64px;
+    padding:88px 24px 72px;
     text-align:center;
   }
   .eyebrow{
@@ -215,77 +193,65 @@
     letter-spacing:.3em;
     text-transform:uppercase;
     font-size:12px;
-    color:var(--dusk-rust);
+    color:var(--red);
     margin:0 0 14px;
   }
-  .story h2{
-    font-family:'Rye',serif;
-    font-weight:400;
-    font-size:clamp(28px,4vw,40px);
-    margin:0 0 22px;
-    color:var(--coffee-ink);
+  .section-title{
+    font-family:'Zilla Slab',serif;
+    font-weight:700;
+    font-size:clamp(30px,4.4vw,46px);
+    line-height:1.1;
+    margin:0 0 24px;
   }
-  .story p{
-    font-size:17px;
-    line-height:1.75;
-    color:#5A4436;
-    max-width:60ch;
-    margin:0 auto 28px;
-  }
-  .pull-ticket{
-    display:inline-block;
-    background:var(--paper);
-    padding:20px 34px 26px;
-    margin-top:8px;
-    transform:rotate(-2deg);
-    box-shadow:0 10px 24px rgba(58,42,34,.16);
-    position:relative;
-  }
-  .pull-ticket::before{
-    content:"";
-    position:absolute;
-    top:0;left:0;right:0;height:10px;
-    background:var(--paper);
-    clip-path:polygon(0% 100%,4% 0%,8% 100%,12% 0%,16% 100%,20% 0%,24% 100%,28% 0%,32% 100%,36% 0%,40% 100%,44% 0%,48% 100%,52% 0%,56% 100%,60% 0%,64% 100%,68% 0%,72% 100%,76% 0%,80% 100%,84% 0%,88% 100%,92% 0%,96% 100%,100% 0%,100% 100%);
-    transform:translateY(-100%);
-  }
-  .pull-ticket p{
-    font-family:'Courier Prime',monospace;
-    font-size:17px;
+  .section-title em{
     font-style:normal;
-    margin:0 0 6px;
-    color:var(--coffee-ink);
+    color:var(--red);
   }
-  .pull-ticket span{
+  .story p.body{
+    font-size:17px;
+    line-height:1.8;
+    color:var(--brown);
+    max-width:60ch;
+    margin:0 auto 32px;
+  }
+  .pull-quote{
+    display:inline-block;
+    border-top:2px solid var(--red);
+    border-bottom:2px solid var(--red);
+    padding:18px 30px;
+  }
+  .pull-quote p{
+    font-family:'Zilla Slab',serif;
+    font-style:italic;
+    font-weight:700;
+    font-size:22px;
+    margin:0 0 6px;
+  }
+  .pull-quote span{
     font-family:'Courier Prime',monospace;
     font-size:12px;
-    color:var(--counter-sage);
-    letter-spacing:.08em;
+    letter-spacing:.1em;
+    color:var(--muted);
   }
 
-  /* ---------- ticket / menu section ---------- */
+  /* ---------- ticket / menu ---------- */
   .ticket-section{
-    background:var(--coffee-ink);
+    background:var(--red);
     padding:88px 24px 96px;
-    color:var(--plate-cream);
+    color:var(--cream);
     text-align:center;
   }
-  .ticket-section .eyebrow{color:var(--neon-yolk);}
-  .ticket-section h2{
-    font-family:'Rye',serif;
-    font-weight:400;
-    font-size:clamp(28px,4vw,40px);
-    margin:0 0 46px;
-  }
+  .ticket-section .eyebrow{color:#F6C9B8;}
+  .ticket-section .section-title{margin-bottom:46px;}
+  .ticket-section .section-title em{color:#F6C9B8;}
   .order-ticket{
     max-width:420px;
     margin:0 auto;
     background:var(--paper);
-    color:var(--coffee-ink);
+    color:var(--ink);
     padding:8px 34px 30px;
     text-align:left;
     position:relative;
-    transform:rotate(1.4deg);
     box-shadow:0 18px 40px rgba(0,0,0,.35);
   }
   .order-ticket::before{
@@ -304,7 +270,7 @@
     letter-spacing:.08em;
   }
   .ticket-head .big{font-size:15px;font-weight:700;}
-  .ticket-head .small{font-size:11px;color:#8A7862;margin-top:4px;}
+  .ticket-head .small{font-size:11px;color:var(--muted);margin-top:4px;}
   .ticket-items{
     font-family:'Courier Prime',monospace;
     font-size:13.5px;
@@ -319,13 +285,13 @@
   }
   .ticket-row:last-child{border-bottom:none;}
   .ticket-row .name{font-weight:700;text-transform:uppercase;}
-  .ticket-row .desc{display:block;font-weight:400;color:#8A7862;font-size:11.5px;margin-top:2px;text-transform:none;}
+  .ticket-row .desc{display:block;font-weight:400;color:var(--muted);font-size:11.5px;margin-top:2px;text-transform:none;}
   .ticket-row .price{white-space:nowrap;font-weight:700;}
   .ticket-foot{
     text-align:center;
     font-family:'Courier Prime',monospace;
     font-size:11px;
-    color:#8A7862;
+    color:var(--muted);
     border-top:1px dashed #C9BCA6;
     padding-top:14px;
     margin-top:8px;
@@ -333,57 +299,38 @@
   .ticket-note{
     margin-top:34px;
     font-size:14px;
-    color:#D8CCB5;
+    color:#F6DDD1;
   }
 
-  /* ---------- reviews / corkboard ---------- */
+  /* ---------- reviews ---------- */
   .reviews{
     padding:88px 24px;
     max-width:1000px;
     margin:0 auto;
     text-align:center;
   }
-  .reviews h2{
-    font-family:'Rye',serif;
-    font-weight:400;
-    font-size:clamp(28px,4vw,40px);
-    margin:0 0 50px;
-  }
-  .cork-grid{
+  .reviews .section-title{margin-bottom:50px;}
+  .review-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-    gap:32px;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:28px;
     text-align:left;
   }
-  .cork-card{
+  .review-card{
     background:var(--paper);
-    padding:26px 22px;
-    box-shadow:0 8px 20px rgba(58,42,34,.14);
-    position:relative;
+    border-top:4px solid var(--red);
+    padding:28px 24px;
+    box-shadow:0 8px 22px rgba(31,21,17,.1);
   }
-  .cork-card:nth-child(1){transform:rotate(-2deg);}
-  .cork-card:nth-child(2){transform:rotate(1.6deg);}
-  .cork-card:nth-child(3){transform:rotate(-1deg);}
-  .cork-card::before{
-    content:"";
-    position:absolute;
-    top:-9px;left:50%;
-    width:16px;height:16px;
-    margin-left:-8px;
-    border-radius:50%;
-    background:var(--dusk-rust);
-    box-shadow:0 2px 3px rgba(0,0,0,.3);
-  }
-  .cork-card p{
+  .review-card p{
     font-size:16px;
-    line-height:1.6;
+    line-height:1.65;
     margin:6px 0 16px;
-    color:var(--coffee-ink);
   }
-  .cork-card span{
+  .review-card span.src{
     font-family:'Courier Prime',monospace;
     font-size:12px;
-    color:var(--counter-sage);
+    color:var(--muted);
     letter-spacing:.05em;
   }
   .badge-stat{
@@ -392,16 +339,16 @@
     font-size:12px;
     letter-spacing:.12em;
     text-transform:uppercase;
-    color:var(--dusk-rust);
-    border:1px solid var(--dusk-rust);
+    color:var(--red);
+    border:1px solid var(--red);
     padding:4px 10px;
     margin-bottom:12px;
   }
 
-  /* ---------- footer / hours+map ---------- */
+  /* ---------- footer ---------- */
   .footer-info{
-    background:linear-gradient(180deg,var(--dusk-indigo),#211d3a);
-    color:var(--plate-cream);
+    background:var(--ink);
+    color:var(--cream);
     padding:80px 24px 40px;
   }
   .footer-grid{
@@ -412,76 +359,64 @@
     gap:48px;
   }
   .footer-info h2{
-    font-family:'Rye',serif;
-    font-weight:400;
-    font-size:28px;
+    font-family:'Zilla Slab',serif;
+    font-weight:700;
+    font-size:30px;
     margin:0 0 20px;
-    color:var(--neon-yolk);
+    color:#F6C9B8;
   }
-  .footer-info .addr{
-    font-size:16px;
-    line-height:1.7;
-    margin-bottom:18px;
-  }
-  .footer-info .addr a{
-    text-decoration:none;
-    border-bottom:1px solid rgba(246,239,223,.4);
-  }
+  .footer-info .addr{font-size:16px;line-height:1.7;margin-bottom:18px;}
+  .footer-info .addr a{text-decoration:none;border-bottom:1px solid rgba(245,239,227,.4);}
   table.hours{
     font-family:'Courier Prime',monospace;
     font-size:14px;
     border-collapse:collapse;
     width:100%;
-    max-width:280px;
+    max-width:320px;
   }
-  table.hours td{
-    padding:6px 0;
-    border-bottom:1px dotted rgba(246,239,223,.25);
-  }
+  table.hours td{padding:6px 0;border-bottom:1px dotted rgba(245,239,227,.25);white-space:nowrap;}
   table.hours td:last-child{text-align:right;}
   .map-wrap{
-    border-radius:6px;
+    margin-top:24px;
+    border-radius:4px;
     overflow:hidden;
-    box-shadow:0 12px 30px rgba(0,0,0,.35);
+    box-shadow:0 12px 30px rgba(0,0,0,.45);
     min-height:260px;
   }
-  .map-wrap iframe{
-    width:100%;height:100%;min-height:260px;border:0;display:block;filter:saturate(.85);
-  }
+  .map-wrap iframe{width:100%;height:100%;min-height:260px;border:0;display:block;filter:saturate(.85);}
   .footer-bottom{
     max-width:1000px;
     margin:56px auto 0;
     padding-top:24px;
-    border-top:1px solid rgba(246,239,223,.15);
+    border-top:1px solid rgba(245,239,227,.15);
     font-size:12px;
     color:#B9AF9C;
     text-align:center;
   }
+  .hours-note{display:inline-block;margin-top:6px;color:#9F957F;}
 
-  @media (max-width:720px){
+  /* ---------- responsive ---------- */
+  @media (max-width:820px){
+    .frame{padding:10px;}
+    .nav{grid-template-columns:1fr auto;padding:16px 18px;}
+    .nav-left{display:none;}
+    .nav-right a.link{display:none;}
+    .nav-right{gap:0;}
+    .logo{font-size:21px;}
+    .nav-btn{padding:11px 16px;font-size:12px;}
     .footer-grid{grid-template-columns:1fr;}
-    .topbar{position:relative;}
-    .topbar-links .nav-item{display:none;}
-    .topbar-links{gap:12px;}
-    .menu-btn{display:flex;}
-  }
-  @media (min-width:721px){
-    .menu-btn{display:none;}
-    .menu-panel{display:none !important;}
   }
 
   /* ---------- mobile sticky CTA ---------- */
-  .mobile-cta{
-    display:none;
-  }
+  .mobile-cta{display:none;}
   @media (max-width:640px){
     .mobile-cta{
       display:flex;
       position:fixed;
       bottom:0;left:0;right:0;
       z-index:40;
-      background:var(--coffee-ink);
-      border-top:1px solid rgba(246,239,223,.15);
+      background:var(--ink);
+      border-top:1px solid rgba(245,239,227,.15);
     }
     .mobile-cta a{
       flex:1;
@@ -492,90 +427,83 @@
       letter-spacing:.08em;
       text-transform:uppercase;
       text-decoration:none;
-      color:var(--plate-cream);
+      color:var(--cream);
     }
-    .mobile-cta a:first-child{
-      background:var(--neon-yolk);
-      color:#3A2600;
-      font-weight:700;
-    }
+    .mobile-cta a:first-child{background:var(--red);font-weight:700;}
     body{padding-bottom:56px;}
   }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <span class="wordmark">Crescent Cafe</span>
-  <div class="topbar-links">
-    <span class="nav-item">Today's ticket</span>
-    <span class="nav-item">Reviews</span>
-    <span class="nav-item">Hours &amp; location</span>
-    <a class="call-link" href="tel:+19182456443">(918) 245-6443</a>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menuPanel">
-      <span></span><span></span><span></span>
-    </button>
+<div class="frame">
+<div class="frame-inner">
+
+<header class="nav">
+  <div class="nav-left">
+    <a class="link" href="#menu">Today's ticket</a>
+    <a class="link" href="#reviews">Reviews</a>
   </div>
-  <div class="menu-panel" id="menuPanel">
-    <span class="nav-item">Today's ticket</span>
-    <span class="nav-item">Reviews</span>
-    <span class="nav-item">Hours &amp; location</span>
+  <a class="logo" href="#top">Crescent Cafe</a>
+  <div class="nav-right">
+    <a class="nav-btn" href="#find-us">Call to order</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <p class="hero-eyebrow">Sand Springs &amp; Skiatook, Oklahoma &middot; Est. 1994</p>
+  <h1>Home cooking<br>the way you remember.</h1>
+  <p class="hero-script">Fresh off the griddle</p>
+  <p class="hero-sub">Scratch-made breakfast, plate lunches and pie, served the same way for thirty years. Now in two kitchens.</p>
+  <div class="hero-cta">
+    <a class="btn btn-solid" href="tel:+19182456443">Order: Sand Springs</a>
+    <a class="btn btn-ghost" href="tel:+19185785035">Order: Skiatook</a>
+  </div>
+  <div class="hero-meta">
+    <span class="open">Open at 6am</span>
+    <span>Sand Springs &middot; (918) 245-6443</span>
+    <span>Skiatook &middot; (918) 578-5035</span>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Breakfast served all day</span><span class="dot">&bull;</span>
+    <span>Two locations</span><span class="dot">&bull;</span>
+    <span>Since 1994</span><span class="dot">&bull;</span>
+    <span>Open at 6am</span><span class="dot">&bull;</span>
+    <span>Made from scratch</span><span class="dot">&bull;</span>
+    <span>Breakfast served all day</span><span class="dot">&bull;</span>
+    <span>Two locations</span><span class="dot">&bull;</span>
+    <span>Since 1994</span><span class="dot">&bull;</span>
+    <span>Open at 6am</span><span class="dot">&bull;</span>
+    <span>Made from scratch</span><span class="dot">&bull;</span>
   </div>
 </div>
-<script>
-  (function(){
-    var btn = document.getElementById('menuBtn');
-    var panel = document.getElementById('menuPanel');
-    btn.addEventListener('click', function(e){
-      e.stopPropagation();
-      var open = panel.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-    document.addEventListener('click', function(){
-      panel.classList.remove('open');
-      btn.setAttribute('aria-expanded','false');
-    });
-  })();
-</script>
-
-<section class="hero">
-  <p class="hero-eyebrow">Sand Springs, Oklahoma · Est. 1994</p>
-  <h1 class="wordmark">Crescent Cafe</h1>
-  <p class="hero-tagline">Home cooking, off the highway.</p>
-  <div class="open-badge"><span class="dot"></span> Open now</div>
-  <div class="hero-info">
-    <span>3417 S 113th West Ave, Sand Springs, OK</span>
-    <span>&middot;</span>
-    <span>(918) 245-6443</span>
-    <span>&middot;</span>
-    <span>Mon&ndash;Sat 6a&ndash;2p</span>
-  </div>
-  <div class="hero-cta">
-    <a class="btn btn-primary" href="tel:+19182456443">Call now</a>
-    <a class="btn btn-outline" href="https://maps.google.com/?q=3417+S+113th+West+Ave,+Sand+Springs,+OK+74063" target="_blank" rel="noopener">Get directions</a>
-  </div>
-  <div class="roofline" aria-hidden="true"></div>
-</section>
 
 <section class="story">
   <p class="eyebrow">Since 1994</p>
-  <h2>Thirty years of Tuesday specials</h2>
-  <p>Crescent Cafe has been dishing up scratch-made comfort food from this same Sand Springs storefront for three decades &mdash; meatloaf, chicken-fried steak, and biscuits regulars will elbow you for. Ask anyone in town where to get a real breakfast, and they'll send you here.</p>
-  <div class="pull-ticket">
+  <h2 class="section-title">Thirty years of <em>Tuesday</em> specials</h2>
+  <p class="body">Crescent Cafe has been dishing up scratch-made comfort food for three decades from Sand Springs, and now serves Skiatook as well.</p>
+  <div class="pull-quote">
     <p>&ldquo;Great food, even better people.&rdquo;</p>
     <span>&mdash; FACEBOOK REVIEW</span>
   </div>
 </section>
 
+</div><!-- /frame-inner -->
+</div><!-- /frame -->
+
 <section class="ticket-section" id="menu">
   <p class="eyebrow">Today's ticket</p>
-  <h2>What's on the griddle</h2>
+  <h2 class="section-title">What's on the <em>griddle</em></h2>
   <div class="order-ticket">
     <div class="ticket-head">
       <div class="big">CRESCENT CAFE</div>
-      <div class="small">SAND SPRINGS, OK &middot; TABLE FOR YOU</div>
+      <div class="small">SAND SPRINGS &amp; SKIATOOK &middot; TABLE FOR YOU</div>
     </div>
     <div class="ticket-items">
+      <!-- PLACEHOLDER menu items and prices: replace with the real menu before launch -->
       <div class="ticket-row">
         <span class="name">Meatloaf plate<span class="desc">mashed potatoes, gravy, veg of the day</span></span>
         <span class="price">$11.99</span>
@@ -599,56 +527,74 @@
     </div>
     <div class="ticket-foot">FULL MENU &amp; DAILY SPECIALS IN-STORE</div>
   </div>
-  <p class="ticket-note">Call ahead at (918) 245-6443 for today's specials.</p>
+  <p class="ticket-note">Call ahead for today's specials: Sand Springs (918) 245-6443 &middot; Skiatook (918) 578-5035</p>
 </section>
 
 <section class="reviews" id="reviews">
   <p class="eyebrow">Word around town</p>
-  <h2>What Sand Springs is saying</h2>
-  <div class="cork-grid">
-    <div class="cork-card">
+  <h2 class="section-title">What the <em>neighbors</em> are saying</h2>
+  <div class="review-grid">
+    <div class="review-card">
       <span class="badge-stat">#1 in Sand Springs</span>
       <p>Rated the top restaurant in Sand Springs, ahead of every other spot in town.</p>
-      <span>&mdash; TRIPADVISOR</span>
+      <span class="src">&mdash; TRIPADVISOR</span>
     </div>
-    <div class="cork-card">
+    <!-- PLACEHOLDER reviews: replace with real customer reviews (with permission) before launch -->
+    <div class="review-card">
       <p>Been coming here for years &mdash; the meatloaf alone is worth the drive.</p>
-      <span>&mdash; SUNDAY MORNING REGULAR</span>
+      <span class="src">&mdash; SUNDAY MORNING REGULAR</span>
     </div>
-    <div class="cork-card">
+    <div class="review-card">
       <p>Small-town diner done right. Big portions, fast service, and they remember your order.</p>
-      <span>&mdash; SAND SPRINGS LOCAL</span>
+      <span class="src">&mdash; SAND SPRINGS LOCAL</span>
     </div>
   </div>
 </section>
 
 <section class="footer-info" id="find-us">
   <div class="footer-grid">
-    <div>
-      <h2>Find us</h2>
+    <div class="loc">
+      <h2>Sand Springs</h2>
       <p class="addr">
-        3417 S 113th West Ave<br>
+        3417 S 113th West Ave, Ste D4<br>
         Sand Springs, OK 74063<br>
         <a href="tel:+19182456443">(918) 245-6443</a>
       </p>
       <table class="hours">
-        <tr><td>Monday &ndash; Friday</td><td>6:00a &ndash; 2:00p</td></tr>
+        <tr><td>Monday &ndash; Friday</td><td>6:00a &ndash; 8:00p</td></tr>
         <tr><td>Saturday</td><td>6:00a &ndash; 2:00p</td></tr>
-        <tr><td>Sunday</td><td>Closed</td></tr>
+        <tr><td>Sunday</td><td>7:00a &ndash; 2:00p</td></tr>
       </table>
+      <div class="map-wrap">
+        <iframe title="Map to Crescent Cafe, Sand Springs" src="https://maps.google.com/maps?q=3417+S+113th+West+Ave+Ste+D4,+Sand+Springs,+OK+74063&output=embed" loading="lazy"></iframe>
+      </div>
     </div>
-    <div class="map-wrap">
-      <iframe title="Map to Crescent Cafe" src="https://maps.google.com/maps?q=3417+S+113th+West+Ave,+Sand+Springs,+OK+74063&output=embed" loading="lazy"></iframe>
+    <div class="loc">
+      <h2>Skiatook</h2>
+      <p class="addr">
+        100 E Rogers Blvd<br>
+        Skiatook, OK 74070<br>
+        <a href="tel:+19185785035">(918) 578-5035</a>
+      </p>
+      <table class="hours">
+        <tr><td>Mon&ndash;Tue, Thu&ndash;Sat</td><td>6:00a &ndash; 8:00p</td></tr>
+        <tr><td>Wednesday</td><td>Closed</td></tr>
+        <tr><td>Sunday</td><td>7:00a &ndash; 2:00p</td></tr>
+      </table>
+      <div class="map-wrap">
+        <iframe title="Map to Crescent Cafe, Skiatook" src="https://maps.google.com/maps?q=100+E+Rogers+Blvd,+Skiatook,+OK+74070&output=embed" loading="lazy"></iframe>
+      </div>
     </div>
   </div>
   <div class="footer-bottom">
-    Crescent Cafe &middot; Sand Springs, Oklahoma
+    Crescent Cafe &middot; Sand Springs &amp; Skiatook, Oklahoma<br>
+    <span class="hours-note">Hours shown from public listings &mdash; confirm before launch.</span>
   </div>
 </section>
 
 <div class="mobile-cta">
-  <a href="tel:+19182456443">Call now</a>
-  <a href="https://maps.google.com/?q=3417+S+113th+West+Ave,+Sand+Springs,+OK+74063" target="_blank" rel="noopener">Directions</a>
+  <a href="tel:+19182456443">Call Sand Springs</a>
+  <a href="tel:+19185785035">Call Skiatook</a>
 </div>
 
 </body>
